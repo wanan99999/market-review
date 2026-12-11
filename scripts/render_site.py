@@ -487,6 +487,14 @@ a { color: var(--accent); text-decoration: none } a:hover { text-decoration: und
   .t-name { font-size: 12.5px } .t-val { font-size: 20px } .tile .chg { font-size: 12.5px; padding: 0 7px 0 5px } .spark { height: 26px; margin-top: 4px }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+/* 2026-12-11 字号自适应：指数小卡片的数字跟卡片宽度走，窄屏/调大字体时不再冲出卡片 */
+.tile { container-type: inline-size; min-width: 0 }
+.t-val { white-space: nowrap }
+@media (max-width: 560px) {
+  .t-val { font-size: clamp(13px, 21cqi, 20px) } .t-name { font-size: clamp(11px, 15cqi, 12.5px) }
+  .tile .chg { font-size: clamp(10.5px, 14cqi, 12.5px) }
+}
+@media (max-width: 560px) { .tiles { grid-template-columns: repeat(auto-fit, minmax(5.8em, 1fr)) } }
 """
 
 def _w(path, text):
