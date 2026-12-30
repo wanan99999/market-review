@@ -53,7 +53,7 @@ def parse(path):
     if not idx: warn.append("没找到指数点位")
     g = lambda pat: (lambda m: num(m.group(1)) if m else None)(re.search(pat, text))
     br = dict(up=g(r"(\d+)只个股上涨"), down=g(r"(\d+)只个股下跌"), flat=g(r"(\d+)只个股(?:平盘|持平)"),
-              avg=g(r"平均涨跌幅为(-?[\d.]+)%"), up_avg=g(r"上涨个股平均涨幅为(-?[\d.]+)%"), down_avg=g(r"下跌个股平均跌幅为(-?[\d.]+)%"))
+              avg=g(r"平均涨跌幅为([+-]?[\d.]+)%"), up_avg=g(r"上涨个股平均涨幅为([+-]?[\d.]+)%"), down_avg=g(r"下跌个股平均跌幅为([+-]?[\d.]+)%"))
     if br["up"] is None: warn.append("没找到涨跌家数")
     to = None; m = re.search(r"成交额约?([\d.]+)\s*(万亿|亿)元", text)
     if m: to = num(m.group(1)) * (1e4 if m.group(2) == "万亿" else 1)
